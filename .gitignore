@@ -1,6 +1,8 @@
 # Variables de entorno locales
 .env
-
+.env.*
+# Permitir el archivo de ejemplo
+!.env.example
 # Entornos virtuales Python
 api/.venv/
 .venv/
@@ -15,3 +17,9 @@ compose.backup.yaml
 
 # Archivos temporales del editor
 .vscode/
+
+# Capturas locales que irán en el informe
+evidencias/*.png
+evidencias/*.jpg
+evidencias/*.jpeg
+evidencias/*.webp
