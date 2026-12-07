@@ -317,3 +317,22 @@ El proyecto funciona en un entorno local simulado.
 
 No requiere servicios Cloud, infraestructura institucional
 ni despliegue a servidores externos.
+
+
+## 19. Verificaciones realizadas durante el laboratorio
+
+Durante el desarrollo del proyecto se realizaron las siguientes
+comprobaciones en el entorno local:
+
+- Validación de compose.yaml mediante Docker Compose.
+- Ejecución de los servicios frontend y api con estado healthy.
+- Comunicación interna desde Nginx hacia Flask mediante api:5000.
+- Respuesta correcta del endpoint /health.
+- Consulta del catálogo de nueve documentos simulados.
+- Ejecución de seis pruebas automatizadas con Pytest.
+
+El pipeline de GitHub Actions también completó correctamente
+su primera ejecución en la rama main.
+
+Las pruebas automatizadas permiten detectar errores antes
+de integrar nuevas modificaciones al proyecto.
