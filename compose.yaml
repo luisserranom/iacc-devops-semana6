@@ -1,0 +1,98 @@
+
+# =========================================
+# IACC - SEMANA 6
+# Arquitectura: Frontend Nginx + API Flask
+# =========================================
+
+services:
+
+  # Servicio de API: entrega documentos JSON
+  api:
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+
+    image: iacc-s6-api:local
+
+    # Variables de configuración
+    environment:
+      APP_ENV: ${APP_ENV:-local}
+
+    # Puerto interno, no publicado al host
+    expose:
+      - "5000"
+
+    # Solo pertenece a la red interna
+    networks:
+      - red_interna
+
+    # Reiniciar ante fallas o reinicios de Docker
+    restart: unless-stopped
+
+    # Comprobar periódicamente el endpoint /health
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health', timeout=3).close()"
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  # Servicio web: presenta el catálogo
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+
+    image: iacc-s6-frontend:local
+
+    # Puerto del computador : puerto del contenedor
+    ports:
+      - "8080:80"
+
+    # Esperar a que la API esté saludable
+    depends_on:
+      api:
+        condition: service_healthy
+
+    # Accede a la red interna y a la red de entrada
+    networks:
+      - red_interna
+      - red_frontend
+
+    # Volumen para archivos temporales de Nginx
+    volumes:
+      - cache_nginx:/var/cache/nginx
+
+    restart: unless-stopped
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - "wget -q -O /dev/null http://127.0.0.1/ || exit 1"
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+# =========================================
+# REDES
+# =========================================
+
+networks:
+  red_frontend:
+    driver: bridge
+
+  red_interna:
+    driver: bridge
+    internal: true
+
+# =========================================
+# VOLÚMENES
+# =========================================
+
+volumes:
+  cache_nginx:

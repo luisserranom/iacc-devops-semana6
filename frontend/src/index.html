@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Catálogo Documental | Administración</title>
+    <meta
+        name="description"
+        content="Plataforma de consulta de documentos administrativos."
+    >
+
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./app.js" defer></script>
+</head>
+
+<body>
+    <!-- Encabezado principal -->
+    <header class="encabezado">
+        <div class="contenedor encabezado-contenido">
+            <div>
+                <p class="etiqueta">Plataforma administrativa</p>
+                <h1>Catálogo de documentos</h1>
+                <p>
+                    Consulta los documentos y sus categorías
+                    desde un único lugar.
+                </p>
+            </div>
+
+            <div
+                id="estado-api"
+                class="estado-api"
+                role="status"
+                aria-live="polite"
+            >
+                Verificando API...
+            </div>
+        </div>
+    </header>
+
+    <main class="contenedor">
+
+        <!-- Resumen del catálogo -->
+        <section class="resumen" aria-labelledby="titulo-resumen">
+            <h2 id="titulo-resumen">Resumen documental</h2>
+
+            <div class="tarjeta-resumen">
+                <span id="total-documentos">—</span>
+                <p>Documentos disponibles</p>
+            </div>
+        </section>
+
+        <!-- Listado de documentos -->
+        <section
+            id="catalogo"
+            class="catalogo"
+            aria-labelledby="titulo-catalogo"
+        >
+            <div class="seccion-encabezado">
+                <h2 id="titulo-catalogo">Documentos disponibles</h2>
+                <p>
+                    Explora los documentos administrativos
+                    registrados en el catálogo.
+                </p>
+            </div>
+
+            <!-- Herramientas de búsqueda -->
+            <div class="filtros">
+                <div class="campo">
+                    <label for="busqueda">Buscar documento</label>
+                    <input
+                        type="search"
+                        id="busqueda"
+                        placeholder="Escribe el nombre del documento"
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="categoria">Categoría</label>
+                    <select id="categoria">
+                        <option value="">Todas las categorías</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Mensajes de carga o errores -->
+            <p id="mensaje" aria-live="polite">
+                Cargando documentos...
+            </p>
+
+            <!-- Documentos recibidos desde la API -->
+            <div
+                id="lista-documentos"
+                class="grilla-documentos"
+            ></div>
+        </section>
+
+    </main>
+
+    <footer class="pie-pagina">
+        <div class="contenedor">
+            <p>
+                Catálogo documental administrativo
+                — Proyecto DevOps IACC
+            </p>
+        </div>
+    </footer>
+</body>
+</html>

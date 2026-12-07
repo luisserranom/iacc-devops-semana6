@@ -1,0 +1,328 @@
+
+/* =========================================
+   1. VARIABLES GENERALES
+========================================= */
+
+:root {
+    --color-principal: #10283f;
+    --color-secundario: #107f74;
+    --color-fondo: #f4f7fb;
+    --color-superficie: #ffffff;
+    --color-texto: #24364b;
+    --color-texto-suave: #64748b;
+    --color-borde: #e2e8f0;
+    --color-exito: #087f5b;
+    --color-error: #b42318;
+
+    --radio: 12px;
+    --sombra: 0 4px 18px rgba(16, 40, 63, 0.05);
+}
+
+/* =========================================
+   2. ESTILOS BASE
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--color-fondo);
+    color: var(--color-texto);
+    line-height: 1.5;
+}
+
+h1, h2, h3, p {
+    margin-top: 0;
+}
+
+h1 {
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    line-height: 1.2;
+}
+
+h2 {
+    font-size: 1.4rem;
+}
+
+.contenedor {
+    width: min(100% - 40px, 1200px);
+    margin-inline: auto;
+}
+
+/* =========================================
+   3. ENCABEZADO
+========================================= */
+
+.encabezado {
+    background: var(--color-principal);
+    color: #ffffff;
+    padding: 48px 0;
+}
+
+.encabezado-contenido {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+}
+
+.encabezado p {
+    color: #d7e3ea;
+}
+
+.etiqueta {
+    color: #5ee0c1 !important;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+/* =========================================
+   4. ESTADO DE LA API
+========================================= */
+
+.estado-api {
+    flex-shrink: 0;
+    padding: 10px 16px;
+    border-radius: 30px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    background: #334e68;
+    color: #ffffff;
+}
+
+.estado-api--ok {
+    background: #dcfce7;
+    color: var(--color-exito);
+}
+
+.estado-api--error {
+    background: #fee4e2;
+    color: var(--color-error);
+}
+
+/* =========================================
+   5. CONTENIDO PRINCIPAL
+========================================= */
+
+main {
+    flex: 1;
+    padding-top: 36px;
+    padding-bottom: 56px;
+}
+
+.resumen {
+    margin-bottom: 40px;
+}
+
+.tarjeta-resumen {
+    background: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    padding: 24px;
+    max-width: 270px;
+}
+
+.tarjeta-resumen span {
+    display: block;
+    color: var(--color-secundario);
+    font-size: 2.4rem;
+    font-weight: 700;
+}
+
+.tarjeta-resumen p {
+    margin: 4px 0 0;
+    color: var(--color-texto-suave);
+}
+
+/* =========================================
+   6. CATÁLOGO Y FILTROS
+========================================= */
+
+.seccion-encabezado {
+    margin-bottom: 24px;
+}
+
+.seccion-encabezado p {
+    color: var(--color-texto-suave);
+}
+
+.filtros {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 16px;
+    margin-bottom: 26px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.campo label {
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.campo input,
+.campo select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--color-borde);
+    border-radius: 8px;
+    font: inherit;
+    color: var(--color-texto);
+    background: var(--color-superficie);
+}
+
+.campo input:focus-visible,
+.campo select:focus-visible {
+    outline: 2px solid var(--color-secundario);
+    outline-offset: 2px;
+}
+
+/* =========================================
+   7. TARJETAS DE DOCUMENTOS
+========================================= */
+
+.grilla-documentos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.tarjeta-documento {
+    min-width: 0;
+    background: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+    padding: 24px;
+    box-shadow: var(--sombra);
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.tarjeta-documento:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(16, 40, 63, 0.1);
+}
+
+.tarjeta-documento h3 {
+    font-size: 1.05rem;
+    margin-top: 14px;
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+}
+
+.tarjeta-documento p {
+    font-size: 0.9rem;
+    color: var(--color-texto-suave);
+    overflow-wrap: anywhere;
+}
+
+.documento-categoria {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: #e1f6f0;
+    color: #087d70;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.documento-codigo {
+    display: block;
+    margin-top: 18px;
+    font-size: 0.8rem;
+    color: var(--color-texto-suave);
+}
+
+/* =========================================
+   8. MENSAJES DEL SISTEMA
+========================================= */
+
+#mensaje {
+    color: var(--color-texto-suave);
+    font-size: 0.95rem;
+}
+
+#mensaje:empty {
+    display: none;
+}
+
+.mensaje-error {
+    color: var(--color-error) !important;
+}
+
+/* =========================================
+   9. PIE DE PÁGINA
+========================================= */
+
+.pie-pagina {
+    background: #ffffff;
+    border-top: 1px solid var(--color-borde);
+    padding: 20px 0;
+    text-align: center;
+    color: var(--color-texto-suave);
+    font-size: 0.85rem;
+}
+
+.pie-pagina p {
+    margin: 0;
+}
+
+/* =========================================
+   10. DISEÑO RESPONSIVO
+========================================= */
+
+@media (max-width: 900px) {
+    .grilla-documentos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .contenedor {
+        width: min(100% - 28px, 1200px);
+    }
+
+    .encabezado {
+        padding: 32px 0;
+    }
+
+    .encabezado-contenido {
+        flex-direction: column;
+    }
+
+    .filtros {
+        grid-template-columns: 1fr;
+    }
+
+    .grilla-documentos {
+        grid-template-columns: 1fr;
+    }
+
+    .tarjeta-resumen {
+        max-width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tarjeta-documento {
+        transition: none;
+    }
+
+    .tarjeta-documento:hover {
+        transform: none;
+    }
+}

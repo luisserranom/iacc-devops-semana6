@@ -1,0 +1,17 @@
+# Variables de entorno locales
+.env
+
+# Entornos virtuales Python
+api/.venv/
+.venv/
+
+# Archivos temporales Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Archivos de respaldo locales
+compose.backup.yaml
+
+# Archivos temporales del editor
+.vscode/
